@@ -292,7 +292,7 @@ async function hello() {
     stats = await api("hello");
     $("onlineWrap").hidden = stats.online < ONLINE_MIN;
     $("online").textContent = stats.online.toLocaleString("en-US");
-    $("passed").textContent = stats.passed.toLocaleString("en-US");
+    $("passed").textContent = stats.passed.toLocaleString("en-US") + (stats.passed === 1 ? " letter" : " letters");
     const now = stats.replies + ":" + stats.msgs;
     if (mark !== null && now !== mark) await loadInbox();
     mark = now;
