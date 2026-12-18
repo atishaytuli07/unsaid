@@ -313,6 +313,7 @@ addEventListener("hashchange", route);
 const goRead = e => { e.preventDefault(); history.replaceState(null, "", location.pathname + location.search); route(); scrollTo(0, 0); };
 $("nRead").addEventListener("click", goRead);
 $("home").addEventListener("click", goRead);
+$("sentRead").addEventListener("click", goRead);
 
 // ---- theme
 const isDark = () => document.documentElement.classList.contains("dk");
