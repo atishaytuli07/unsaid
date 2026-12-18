@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unsaid</title>
+<meta name="description" content="Read letters strangers never said out loud. Leave one of your own. Anonymous, kind, one letter at a time.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="unsaid">
+<meta property="og:title" content="unsaid · things strangers never said out loud">
+<meta property="og:description" content="Read letters from strangers around the world. Leave one of your own.">
+<meta property="og:image" content="https://YOUR-APP.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Plush characters passing letters to each other, beside the words: Things strangers never said out loud.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="unsaid · things strangers never said out loud">
+<meta name="twitter:description" content="Read letters from strangers around the world. Leave one of your own.">
+<meta name="twitter:image" content="https://YOUR-APP.vercel.app/og.jpg">
+<script src="theme.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cg transform=%22rotate%28-8 12 12%29%22%3E%3Crect x=%222.5%22 y=%225.5%22 width=%2219%22 height=%2213.5%22 rx=%223.8%22 fill=%22#A9DBF7%22 stroke=%22#5DAEE3%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M3.6 7.2l8.4 6.3 8.4-6.3%22 fill=%22none%22 stroke=%22#5DAEE3%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M12 17.2c-2.3-1.4-3.6-2.6-3.6-4a1.8 1.8 0 0 1 3.6-.5 1.8 1.8 0 0 1 3.6.5c0 1.4-1.3 2.6-3.6 4z%22 fill=%22#F27BA8%22 stroke=%22#fff%22 stroke-width=%22.9%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--mute:#6b6b64;--card:#f4f4f2;--line:#e7e7e3;--wave:#5daee3;--red:#ce2c31;--scrim:rgba(255,255,255,.72);--shadow:rgba(0,0,0,.18)}
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--press:.97;--rise:6px;--pop:.96}
+:root.dk{color-scheme:dark;--bg:#111;--ink:#ececea;--mute:#9a9a93;--card:#1c1c1b;--line:#2c2c2a;--wave:#6fb9ea;--red:#ff6369;--scrim:rgba(8,8,8,.72);--shadow:rgba(0,0,0,.6)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);transition:background-color 200ms ease,color 200ms ease}
+body{font:16px/1.55 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+main{width:min(560px,100% - 32px);margin:0 auto;padding:18px 0 64px}
+a{color:inherit;text-decoration:underline wavy var(--wave) 1px;text-underline-offset:5px}
+button,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.lead{font-size:clamp(19px,1.1vw + 15px,25px);line-height:1.3;font-weight:500;letter-spacing:-.012em;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px}
+.btn:disabled{opacity:.35;cursor:default}
+.btn,.ghost,.tog,.x,.link2,.tabs button{transition:transform 160ms var(--ease-out),color 150ms ease,background-color 150ms ease,border-color 150ms ease,opacity 150ms ease}
+.btn:active:not(:disabled),.ghost:active,.tog:active,.x:active,.link2:active{transform:scale(var(--press))}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.ghost{min-height:44px;padding:0 4px;border:0;background:none;color:var(--mute);font-size:14px;font-weight:500}
+.ghost:hover{color:var(--ink)}
+.linkbtn{padding:0;min-height:0;border:0;background:none;font:inherit;text-align:inherit;color:var(--ink);text-decoration:underline wavy var(--wave) 1px;text-underline-offset:5px}
+.note{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+#replyBox,.nudge,.sent,.care,.key,#young,#write,#pRead{transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
+@starting-style{#replyBox,.nudge,.sent,.care,.key,#young,#write,#pRead{opacity:0;transform:translateY(var(--rise))}}
+@media (prefers-reduced-motion:reduce){:root{--press:1;--rise:0px;--pop:1}*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="page">
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(36px,7vw,64px)}
+.mark{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:600;font-size:17px;letter-spacing:-.01em;text-decoration:none}
+.mark img{display:block;transform:rotate(-6deg)}
+.hr{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--mute)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:1px}
+.hr a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;color:var(--mute);font-weight:500}
+.hr a:hover,.hr a[aria-current=page]{color:var(--ink)}
+.hr a:hover,.hr a:focus-visible{text-decoration:underline solid var(--ink) 1.5px;text-underline-offset:3px}
+.up{position:absolute;top:12px;right:-2px;width:8px;height:8px;opacity:0;transform:translate(-3px,3px);transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out)}
+.hr a:focus-visible .up{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){.hr a:hover .up{opacity:1;transform:none}}
+.tog{position:relative;display:grid;place-items:center;width:32px;height:40px;border:0;border-radius:50%;background:none;color:var(--mute)}
+.badge{position:absolute;top:4px;right:-3px;display:grid;place-items:center;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font-size:10px}
+.live{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.tog:hover{color:var(--ink)}
+.tog svg{width:18px;height:18px}
+.tog .sun,.dk .tog .moon{display:none}.dk .tog .sun{display:block}
+</style>
+<header>
+  <a class="mark" href="#" id="home"><img src="img/logo-96.webp" width="34" height="28" alt="">unsaid</a>
+  <nav class="hr"><a href="#" id="nRead">Read<svg class="up" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.5l5-5M2.5 1.5h4v4"/></svg></a><a href="#write" id="nWrite">Write<svg class="up" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 6.5l5-5M2.5 1.5h4v4"/></svg></a><button class="tog" id="inbox" aria-label="Inbox: your replies and letters"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 11.5l2.2-6.3A1.5 1.5 0 0 1 6.1 4.2h7.8a1.5 1.5 0 0 1 1.4 1l2.2 6.3V15a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 2.5 15z"/><path d="M2.5 11.5h4l1 2h5l1-2h4"/></svg><span class="badge" id="mineBadge" hidden>0</span></button><button class="tog" id="theme" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg><svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg></button></nav>
+</header>
+
+<style>
+.hero{margin-bottom:28px}
+.hero .note{margin:10px 0 0}
+.hero b{color:var(--ink);font-weight:500}
+.letter{background:var(--card);border-radius:12px;padding:clamp(18px,4vw,32px);transition:opacity 120ms var(--ease-out)}
+.letter.fade{opacity:0}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.meta span:last-child{flex:none;white-space:nowrap}
+.flag{display:inline-block;width:18px;height:auto;margin:0 5px 0 1px;vertical-align:-2px;border-radius:2px;outline:1px solid rgba(0,0,0,.08);outline-offset:-1px}
+.body{font-size:clamp(18px,.9vw + 15px,23px);line-height:1.42;font-weight:500;letter-spacing:-.01em;margin:clamp(14px,3vw,22px) 0 clamp(18px,3.5vw,26px);overflow-wrap:anywhere;white-space:pre-wrap}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;border-top:1px solid var(--line);padding-top:10px}
+.acts{display:flex;gap:14px;margin-left:auto}
+.acts .ghost{white-space:nowrap}
+@media(max-width:400px){.acts{gap:6px}.acts .ghost{font-size:13px;padding:0 2px}}
+.acts svg{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
+.btn svg,.link2 svg{width:16px;height:16px;flex:none}
+.link2{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:underline solid var(--ink) 1.5px;text-underline-offset:3px}
+#help.on{color:var(--red)}
+#help.on path{fill:var(--red);stroke:var(--red)}
+#help.beat svg{animation:beat 450ms var(--ease-out)}
+@keyframes beat{30%{transform:scale(1.25)}55%{transform:scale(.94)}100%{transform:scale(1)}}
+.next{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:4px}
+.reply{margin-top:14px;background:var(--card);border-radius:12px;padding:18px}
+.reply textarea{width:100%;border:0;background:none;resize:none;font-size:16px;outline:none;min-height:72px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.flash{font-size:14px;color:var(--mute);margin:8px 0 4px;min-height:22px}
+.art{display:block;margin:0 auto 14px;height:auto}
+.nudge{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.nudge p{margin:0 0 10px;font-size:15px}
+.nudge .row{justify-content:flex-start}
+a.btn{text-decoration:none}
+</style>
+<div class="hero">
+  <p class="lead">Things strangers never said out loud.</p>
+  <p class="note"><span id="onlineWrap" hidden><span class="dot live"></span><b id="online">0</b> online now · </span><span id="passed">…</span> letters passed · leave one before 2026 ends</p>
+</div>
+
+<div id="pRead">
+  <article class="letter" id="letter">
+    <div class="meta"><span id="from"></span><span id="ago"></span></div>
+    <p class="body" id="text">Opening a letter…</p>
+    <div class="foot">
+      <div class="acts">
+        <button class="ghost" id="help" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M8 13.5S2 10 2 6a3 3 0 0 1 6-.6A3 3 0 0 1 14 6c0 4-6 7.5-6 7.5z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>This helped</button>
+        <button class="ghost" id="rep"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5L2.5 7.5l4 4"/><path d="M2.5 7.5h7a4 4 0 0 1 4 4v1"/></svg>Reply</button>
+        <button class="ghost" id="flag"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 14V2.5"/><path d="M3.5 3h8.5l-1.8 3 1.8 3H3.5"/></svg>Report</button>
+      </div>
+    </div>
+  </article>
+  <div class="reply" id="replyBox" hidden>
+    <textarea id="r" maxlength="160" placeholder="Write back, kindly…" aria-label="Your reply"></textarea>
+    <label class="check small"><input type="checkbox" id="offer">Offer to keep writing, slowly, if they want to</label>
+    <div class="row"><span class="note" id="rhint">They'll see it in their inbox. No names, ever.</span><button class="btn" id="sendR" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2L7 9"/><path d="M14 2l-4.5 12L7 9 2 6.5z"/></svg>Send reply</button></div>
+  </div>
+<p class="flash" id="flash" aria-live="polite"></p>
+<div class="next">
+  <button class="btn" id="another"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3.5" width="12.4" height="9" rx="1.3"/><path d="M2.3 4.3L8 8.6l5.7-4.3"/></svg>Open another</button>
+  <a class="link2" href="#write"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/><path d="M9 4l3 3"/></svg><span>Write yours</span></a>
+</div>
+<div class="nudge" id="nudge" hidden>
+  <p><b id="waitN">12</b> people are waiting for a letter right now. Yours could be the one they open.</p>
+  <div class="row"><a class="btn" href="#write" id="nudgeGo">Write one</a><button class="ghost" id="nudgeX">Not now</button></div>
+</div>
+</div>
+
+<style>
+.q{margin:0 0 14px;color:var(--mute);font-size:15px}
+.paper{border:1px solid var(--line);border-radius:12px;padding:18px 20px 12px;transition:border-color .15s}
+.paper textarea{width:100%;border:0;background:none;resize:none;outline:none;font-size:clamp(17px,.6vw + 15px,20px);line-height:1.45;font-weight:500;min-height:110px}
+.paper .row{flex-wrap:nowrap;align-items:flex-end}
+.paper .row .note:last-child{flex:none}
+.paper textarea::placeholder,.reply textarea::placeholder{color:var(--mute);opacity:.7}
+.check{margin:4px 0 18px;display:flex;align-items:center;gap:10px;font-size:15px;min-height:44px}
+.check input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.check.small{margin:0;font-size:14px;color:var(--mute);min-height:40px}
+.paper.bad,.reply.bad{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.note.warn{color:var(--red)}
+.sent{background:var(--card);border-radius:12px;padding:28px}
+.sent .art{margin:0 0 14px}
+.sent .lead{font-size:21px}
+.sent .note{margin:8px 0 18px}
+.care{border:1px solid var(--line);border-radius:12px;padding:24px}
+.care p{margin:0 0 10px}
+.care b{font-size:22px;font-weight:600}
+.care .lead{font-size:20px}
+.care .note{font-size:15px}
+.care .row{margin-top:14px}
+</style>
+<section id="write" hidden>
+  <p class="q">Today's question: <button class="linkbtn" id="qBtn">What do you wish someone had told you this year?</button></p>
+  <div id="form">
+    <div class="paper">
+      <textarea id="t" maxlength="280" placeholder="Something you never said…" aria-label="Your letter"></textarea>
+      <div class="row"><span class="note" id="hint">No names, links or handles. Only your country is shown.</span><span class="note" id="n">0/280</span></div>
+    </div>
+    <label class="check"><input type="checkbox" id="rb" checked>Let them write back</label>
+    <div class="row"><button class="btn" id="send" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2L7 9"/><path d="M14 2l-4.5 12L7 9 2 6.5z"/></svg>Send to a stranger</button></div>
+  </div>
+  <div class="sent" id="sent" hidden>
+    <img class="art" src="img/bear-280.webp" width="140" height="194" alt="" loading="lazy">
+    <p class="lead">Sent. Somewhere, someone will open it.</p>
+    <p class="note">You'll see when it's read, and any reply, in your <button class="linkbtn" id="sentInbox">inbox</button>.</p>
+    <button class="btn" id="again">Write another</button>
+  </div>
+</section>
+
+<div class="care" id="care" hidden>
+    <p class="lead">It sounds like you're carrying something really heavy.</p>
+    <p class="note">We won't pass this to a stranger. You deserve someone who can actually stay and talk with you, right now.</p>
+    <p>India, Tele-MANAS (free, 24×7, many languages): <b>14416</b></p>
+    <p class="note">Elsewhere: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a> lists free helplines in your country.</p>
+    <div class="row"><button class="btn" id="careBack">Back to what I wrote</button></div>
+</div>
+
+<style>
+footer{margin-top:clamp(48px,7vw,72px);font-size:13px;color:var(--mute);display:grid;gap:4px;text-align:center}
+.friends{--w:min(720px,100vw - 32px);display:block;width:var(--w);max-width:none;height:auto;margin:0 0 16px calc(50% - var(--w) / 2)}
+</style>
+<footer>
+  <img class="friends" src="img/friends-880.webp" srcset="img/friends-880.webp 880w, img/friends-1760.webp 1760w" sizes="(max-width: 752px) calc(100vw - 32px), 720px" width="720" height="155" alt="Five plush friends passing letters to each other" loading="lazy">
+  <span>Be kind. A real person reads every letter. For 18+ only.</span>
+</footer>
+</main>
+
+<style>
+.scrim{transition:opacity 250ms var(--ease-out)}
+.box{transition:opacity 250ms var(--ease-out),transform 250ms var(--ease-out)}
+@starting-style{.scrim{opacity:0}.box{opacity:0;transform:scale(var(--pop))}}
+.scrim{position:fixed;inset:0;z-index:10;display:grid;place-items:start center;padding:6vh 16px 16px;background:var(--scrim);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow-y:auto}
+.box{width:min(540px,100%);background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px -20px var(--shadow);padding:clamp(16px,5vw,24px)}
+.boxh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.boxh h2{font-size:19px;font-weight:600;margin:0;letter-spacing:-.01em}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;color:var(--ink)}
+.x:hover{background:var(--card)}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:0 0 16px;overflow-x:auto;scrollbar-width:none}
+.tabs button{white-space:nowrap;min-height:44px;padding:0;border:0;border-bottom:1.5px solid transparent;margin-bottom:-1px;background:none;font-size:15px;font-weight:500;color:var(--mute)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+#list{display:grid;gap:10px;max-height:44vh;overflow-y:auto}
+.item{background:var(--card);border-radius:12px;padding:16px 18px}
+.item p{margin:0}
+.it{font-size:16px;font-weight:500;line-height:1.45;margin:6px 0 10px!important;overflow-wrap:anywhere;white-space:pre-wrap}
+.stat{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute)}
+.stat .hot{color:var(--red)}
+.ask{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:14px}
+.ask p{margin:0 0 8px}
+.ask .row{justify-content:flex-start}
+.ask .btn{min-height:38px;padding:0 16px;font-size:14px}
+.msg{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:15px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.me{margin-left:24px}
+.msg small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.thread .reply{margin-top:10px;background:var(--bg);border:1px solid var(--line);padding:12px}
+.thread .row{margin-top:8px}
+.quote{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.none{padding:20px 8px;text-align:center;color:var(--mute);font-size:15px}
+.none p{margin:0}
+.key{background:var(--card);border-radius:12px;padding:16px 18px;margin-top:16px}
+.key p{margin:0}
+.key img{float:right;margin:-4px 0 0 12px}
+.key .sub{font-size:14px;margin-top:4px}
+.key b{font-weight:500}
+.keyrow{clear:both;display:flex;gap:8px;margin:12px 0 8px}
+@media(max-width:400px){.keyrow{flex-wrap:wrap}.keyrow input{flex-basis:100%}.keyrow .btn{flex:1}}
+.keyrow input{flex:1;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:15px;font-family:inherit}
+.boxf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:center;margin-top:12px;font-size:13px;color:var(--mute)}
+.boxf .ghost{min-height:36px;font-size:13px}
+.gate{max-width:420px;margin-top:8vh;text-align:center}
+.gate .art{filter:drop-shadow(0 6px 12px rgba(0,0,0,.1))}
+.gate h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+.gate .note{font-size:15px;margin:0 0 20px}
+.gate .row{justify-content:center}
+#young p{margin:4px 0 0}
+.boxf .linkbtn{min-height:36px;margin-right:4px}
+</style>
+<div class="scrim" id="modal" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="boxh"><h2 id="mTitle">Inbox</h2><button class="x" id="mClose" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.7"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div>
+    <div class="tabs" role="tablist" id="mTabs">
+      <button role="tab" data-t="replies" aria-selected="true">Replies</button>
+      <button role="tab" data-t="pals" aria-selected="false">Pen pals</button>
+      <button role="tab" data-t="sent" aria-selected="false">You wrote</button>
+      <button role="tab" data-t="read" aria-selected="false">You read</button>
+    </div>
+    <div id="list"></div>
+    <div class="key" id="keyBox" hidden>
+      <img src="img/traveler-160.webp" width="64" height="88" alt="" loading="lazy">
+      <p><b>Use unsaid on another device</b></p>
+      <p class="note sub">Copy your key and paste it on your other phone or laptop to open the same inbox there.</p>
+      <div class="keyrow"><input id="keyIn" readonly aria-label="Your private key"><button class="btn" id="keyCopy">Copy</button></div>
+      <p class="note">Keep it private: anyone with this key can read replies sent to you.</p>
+      <div class="keyrow"><input id="keyPaste" placeholder="Paste a key from another device" aria-label="Paste a private key from another device"><button class="btn alt" id="keyUse">Use</button></div>
+      <p class="note" id="keyMsg" aria-live="polite"></p>
+    </div>
+    <div class="boxf"><span>Linked to this device's private key. No name, email or IP is ever stored.</span><span><button class="linkbtn" id="keyToggle">Use on another device</button> · <button class="ghost" id="clear">Clear all</button></span></div>
+  </div>
+</div>
+
+<div class="scrim" id="gate" hidden>
+  <div class="box gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+    <img class="art" src="img/cloud-240.webp" width="130" height="100" alt="">
+    <h2 id="gTitle">Before you open a letter</h2>
+    <p class="note">unsaid is for adults. Letters here are written by real strangers and can be about love, loss and hard days.</p>
+    <div class="row" id="ageBtns"><button class="btn" id="adult">I'm 18 or older</button><button class="btn alt" id="minor">I'm under 18</button></div>
+    <div id="young" hidden>
+      <p>Thanks for being honest. unsaid is only for adults, so we can't show you letters.</p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
