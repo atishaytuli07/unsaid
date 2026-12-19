@@ -2,7 +2,7 @@
 // Who you are = HMAC of your device key (the raw key is never stored).
 // Where you are = the 2-letter country Vercel adds to the request (the IP is never stored).
 import crypto from "node:crypto";
-import { q } from "../lib/db.js";
+import { q, isConnectionError } from "../lib/db.js";
 import { handle, HttpError } from "../lib/handlers.js";
 
 const PEPPER = process.env.KEY_PEPPER;
@@ -43,6 +43,7 @@ export default async function handler(req, res) {
     return send(200, await handle(q, ctx, body));
   } catch (e) {
     if (e instanceof HttpError) return send(e.status, { error: e.message });
+    if (isConnectionError(e)) return send(503, { error: "The mailbox is slow right now. Try again in a moment." });
     console.error(e);
     return send(500, { error: "The mailbox is having a moment. Try again." });
   }

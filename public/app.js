@@ -17,15 +17,19 @@ if (!KEY_RE.test(key || "")) {
 }
 
 async function api(action, data = {}) {
-  let res;
+  let res, out;
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);   // never leave a button spinning
   try {
     res = await fetch("/api/v1", {
       method: "POST",
       headers: { "content-type": "application/json", authorization: "Bearer " + key },
-      body: JSON.stringify({ action, ...data })
+      body: JSON.stringify({ action, ...data }),
+      signal: stop.signal
     });
-  } catch (e) { throw new Error("Couldn't reach the mailbox. Check your connection."); }
-  const out = await res.json().catch(() => ({}));
+    out = await res.json().catch(() => ({}));
+  } catch (e) {
+    throw new Error(stop.signal.aborted ? "The mailbox is slow right now. Try again." : "Couldn't reach the mailbox. Check your connection.");
+  } finally { clearTimeout(timer); }
   if (!res.ok) throw Object.assign(new Error(out.error || "Something went wrong. Try again."), { status: res.status });
   return out;
 }
@@ -88,7 +92,7 @@ async function show() {
     }
     $("help").classList.remove("on"); $("help").setAttribute("aria-pressed", "false");
     $("help").hidden = $("flag").hidden = !cur; $("rep").hidden = !cur || !cur.allowReplies;
-  } catch (e) { flash(e.message); }
+  } catch (e) { flash(e.message); if (!cur) $("text").textContent = "Couldn't open a letter just now. Tap Open another to try again."; }
   card.classList.remove("fade"); enter($("text")); busy($("another"), false);
 }
 
@@ -144,7 +148,7 @@ $("send").addEventListener("click", async () => {
     if (out.crisis) { showCare(); return; }
     wrote = true; $("nudge").hidden = true;
     $("t").value = ""; $("form").hidden = true; $("sent").hidden = false;
-  } catch (e) { $("hint").textContent = e.message; $("hint").classList.add("warn"); }
+  } catch (e) { busy($("send"), false); sync(); $("hint").textContent = e.message; $("hint").classList.add("warn"); return; }
   busy($("send"), false); sync();
 });
 $("again").addEventListener("click", () => { $("sent").hidden = true; $("form").hidden = false; $("t").focus(); });
